@@ -1,0 +1,81 @@
+name: Bygg
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bygg:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bygg Overglass.exe
+        shell: powershell
+        run: powershell -ExecutionPolicy Bypass -File build.ps1
+
+      # Självtestet startar ett provfönster, fäster det, provar genomskinlighet, klicka igenom och hörn
+      # och kontrollerar att fönstret lämnas tillbaka exakt som det var.
+      - name: Självtest
+        shell: powershell
+        run: |
+          $p = Start-Process dist\Overglass.exe -ArgumentList '--prov', "$env:RUNNER_TEMP\prov.txt" -PassThru -Wait
+          Get-Content "$env:RUNNER_TEMP\prov.txt"
+          if ($p.ExitCode -ne 0) { throw "Självtestet misslyckades ($($p.ExitCode))" }
+
+      - name: Röktest (start, en instans i taget)
+        shell: powershell
+        run: |
+          $a = Start-Process dist\Overglass.exe -ArgumentList '--tyst' -PassThru
+          Start-Sleep 4
+          if ($a.HasExited) { throw 'Overglass avslutades direkt' }
+          $b = Start-Process dist\Overglass.exe -ArgumentList '--tyst' -PassThru
+          if (-not $b.WaitForExit(10000)) { throw 'Andra instansen avslutade sig inte' }
+          Stop-Process -Id $a.Id -Force
+          Write-Host 'Röktestet gick igenom.'
+
+      - uses: actions/upload-artifact@v4
+        id: artefakt
+        with:
+          name: Overglass-osignerad
+          path: |
+            dist/Overglass.exe
+            dist/SHA256SUMS.txt
+
+  # En tagg v* blir en GitHub-release med filen som byggdes och provades ovan.
+  slapp:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: bygg
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Overglass-osignerad
+          path: dist
+      - name: Skapa release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/Overglass.exe dist/SHA256SUMS.txt \
+            --title "Overglass ${GITHUB_REF_NAME#v}" --notes-file .github/release-text.md
+
+      # Signering via SignPath Foundation – aktiveras när ansökan är godkänd.
+      # - name: Signera
+      #   uses: signpath/github-action-submit-signing-request@v1
+      #   with:
+      #     api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+      #     organization-id: "<från SignPath>"
+      #     project-slug: "overglass"
+      #     signing-policy-slug: "release-signing"
+      #     github-artifact-id: ${{ steps.artefakt.outputs.artifact-id }}
+      #     wait-for-completion: true
+      #     output-artifact-directory: signerad
