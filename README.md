@@ -2,7 +2,7 @@
 
 **Lägg ett fönster ovanpå allt – genomskinligt och klickbart igenom.** Titta på en film, en stream eller ett möte i ett hörn medan du jobbar eller spelar.
 
-Gratis och öppen källkod från [pingback](https://pingback.se/tools/). Ett litet Windows-program (ca 125 kB), ingen installation, inga administratörsrättigheter, ingen reklam och inget som skickas någonstans.
+Gratis och öppen källkod från [pingback](https://pingback.se/tools/). Ett litet Windows-program (ca 125 kB), ingen installation, inga administratörsrättigheter och inget som skickas någonstans. Längst ner i inställningarna finns en rad om pingback, i övrigt ingen reklam.
 
 ![Overglass inställningar](docs/skarmbild.png)
 

@@ -1,5 +1,9 @@
 # Ändringar
 
+## 1.0.1 – 2026-12-28
+
+- Raden längst ner i inställningarna berättar vad pingback gör och länkar till pingback.se.
+
 ## 1.0.0 – 2026-12-13
 
 Första versionen.

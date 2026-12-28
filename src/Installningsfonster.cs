@@ -107,12 +107,12 @@ namespace Overglass
             avsluta.Click += delegate { app.Avsluta(); };
             Controls.Add(avsluta);
             y += 40;
-            var lank = new LinkLabel { Text = Sprak.S("Overglass " + Sprak.Version + " · gratis och öppen källkod · byggt av pingback", "Overglass " + Sprak.Version + " · free and open source · made by pingback"),
+            var lank = new LinkLabel { Text = Sprak.S("Overglass " + Sprak.Version + " · gratis och öppen källkod\nVi bygger också system och hemsidor åt företag: pingback.se", "Overglass " + Sprak.Version + " · free and open source\nWe also build systems and websites for businesses: pingback.se"),
                 AutoSize = true, LinkColor = Violett, ActiveLinkColor = Cyan, ForeColor = Dampad, Location = new Point(24, y) };
-            lank.LinkArea = new LinkArea(lank.Text.Length - "pingback".Length, "pingback".Length);
-            lank.LinkClicked += delegate { try { Process.Start("https://pingback.se/tools/"); } catch { } };
+            lank.LinkArea = new LinkArea(lank.Text.Length - "pingback.se".Length, "pingback.se".Length);
+            lank.LinkClicked += delegate { try { Process.Start("https://pingback.se/"); } catch { } };
             Controls.Add(lank);
-            y += 36;
+            y += 56;
 
             var sk = Screen.FromPoint(Cursor.Position).WorkingArea;
             ClientSize = new Size(B + 48, Math.Min(y, sk.Height - 60));
