@@ -39,7 +39,7 @@ Alla börjar med **Ctrl+Skift+Alt** (valt för att inte krocka med AltGr-tecken 
 ## Använd
 
 1. Ladda ner `Overglass.exe` från [senaste versionen](https://github.com/pingback-se/overglass/releases/latest) och dubbelklicka. Den lägger sig som en ikon nere vid klockan.
-   Filen är ännu inte kodsignerad, så Windows SmartScreen frågar en extra gång: *Mer information* → *Kör ändå*. Datorer med **Smart App Control** påslaget släpper inte igenom osignerade program alls – vänta då på den signerade versionen.
+   Filen är ännu inte kodsignerad, så Windows SmartScreen varnar. Är du osäker: kör inte programmet, utan vänta på en signerad version. Datorer med **Smart App Control** påslaget släpper inte igenom osignerade program alls – vänta då på den signerade versionen.
 2. Gå till fönstret du vill ha ovanpå och tryck **Ctrl+Skift+Alt+T**, sedan **H** för hörnet och en siffra för genomskinligheten.
 
 ## Bygg själv
